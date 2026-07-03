@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cqlyulymt20wo"]
+
+[ext_resource type="PackedScene" uid="uid://blfwjey3hxd32" path="res://terrain.glb" id="1_lqyk6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqyk6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jtcxs"]
+size = Vector3(14.790039, 0.63897705, 0.1729126)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_svmbf"]
+size = Vector3(14.769531, 0.14068604, 3.8740234)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d3rpm"]
+size = Vector3(0.23413086, 0.47888184, 4.006836)
+
+[node name="TerrainRoot" type="Node3D" unique_id=2043427290]
+
+[node name="RigidBody3D" type="StaticBody3D" parent="." unique_id=1479514398]
+physics_material_override = SubResource("PhysicsMaterial_lqyk6")
+
+[node name="LongWall2" type="CollisionShape3D" parent="RigidBody3D" unique_id=1126438063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05984497, 1.9132085)
+shape = SubResource("BoxShape3D_jtcxs")
+
+[node name="terrain" parent="RigidBody3D" unique_id=1598702737 instance=ExtResource("1_lqyk6")]
+
+[node name="Ground" type="CollisionShape3D" parent="RigidBody3D" unique_id=1297255670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18136665, 0)
+shape = SubResource("BoxShape3D_svmbf")
+
+[node name="LongWall1" type="CollisionShape3D" parent="RigidBody3D" unique_id=290371755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.120666504, -1.9165874)
+shape = SubResource("BoxShape3D_jtcxs")
+
+[node name="ShortWall1" type="CollisionShape3D" parent="RigidBody3D" unique_id=8139349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4167495, -0.06335449, 0)
+shape = SubResource("BoxShape3D_d3rpm")
+
+[node name="ShortWall2" type="CollisionShape3D" parent="RigidBody3D" unique_id=1058273125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.441783, 0.023986816, 0)
+shape = SubResource("BoxShape3D_d3rpm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2101750631]
+transform = Transform3D(0.9200334, 0.24849415, -0.3029673, 0.30172592, 0.04403032, 0.95237744, 0.24999996, -0.9676322, -0.034467764, -5.356762, 6.161127, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1081582308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8936753, 0)
+light_energy = 1.635
+light_indirect_energy = 2.333

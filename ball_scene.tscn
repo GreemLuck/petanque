@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://gkhprcjrgrq0"]
+
+[ext_resource type="PackedScene" uid="uid://dlyjbso4ao275" path="res://boule1.glb" id="1_2nbg1"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2nbg1"]
+friction = 0.26
+bounce = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2nbg1"]
+margin = 0.001
+radius = 0.039231442
+
+[node name="ball_scene" type="RigidBody3D" unique_id=771702876]
+mass = 0.7
+physics_material_override = SubResource("PhysicsMaterial_2nbg1")
+lock_rotation = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=338547183]
+shape = SubResource("SphereShape3D_2nbg1")
+
+[node name="boule1" parent="." unique_id=1174574902 instance=ExtResource("1_2nbg1")]

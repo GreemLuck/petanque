@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://brioy2dqsu5d6"]
+
+[ext_resource type="Script" uid="uid://byxpixyo81o66" path="res://scripts/PlayerController.gd" id="1_sweqy"]
+[ext_resource type="Script" uid="uid://dh7nodmyn7mvl" path="res://scripts/AimingController.gd" id="2_2hs0m"]
+[ext_resource type="Script" uid="uid://dpoepu1c0qjss" path="res://scripts/BallSpawner.gd" id="3_1jxqw"]
+[ext_resource type="PackedScene" uid="uid://gkhprcjrgrq0" path="res://ball_scene.tscn" id="4_dw050"]
+[ext_resource type="Script" uid="uid://8lwlnpip8svi" path="res://scripts/CameraController.gd" id="5_b26j0"]
+
+[node name="Player" type="Node3D" unique_id=1538604031]
+script = ExtResource("1_sweqy")
+
+[node name="AimController" type="Node3D" parent="." unique_id=1420415736]
+visible = false
+script = ExtResource("2_2hs0m")
+metadata/_custom_type_script = "uid://dh7nodmyn7mvl"
+
+[node name="BallSpawner" type="Node" parent="." unique_id=521688302]
+script = ExtResource("3_1jxqw")
+ball_scene = ExtResource("4_dw050")
+metadata/_custom_type_script = "uid://dpoepu1c0qjss"
+
+[node name="CameraController" type="Node" parent="." unique_id=1650685877]
+script = ExtResource("5_b26j0")
+metadata/_custom_type_script = "uid://8lwlnpip8svi"
+
+[node name="Timer" type="Timer" parent="." unique_id=1003089509]
+wait_time = 4.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

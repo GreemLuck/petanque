@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c54so3apeqggh"]
+
+[ext_resource type="Script" uid="uid://cpdtoxxa8ho38" path="res://scripts/follow_camera.gd" id="1_nobcf"]
+
+[node name="CameraPivot" type="Node3D" unique_id=1966312768]
+transform = Transform3D(0.49999997, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.49999997, 0, 0, 0)
+script = ExtResource("1_nobcf")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1216745108]
+transform = Transform3D(1, 0, 0, 0, 0.8996569, 0.43659768, 0, -0.43659768, 0.8996569, 0, 0.85743034, 1.3406147)

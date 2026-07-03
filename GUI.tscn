@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://b3lhakgnrmdj6"]
+
+[ext_resource type="Script" uid="uid://wjo5ohc0cxi1" path="res://scripts/GUIController.gd" id="1_0v7bq"]
+[ext_resource type="Texture2D" uid="uid://b5xhbsswy3b6p" path="res://ball_range.png" id="1_q7530"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_q7530"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0v7bq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1do4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b741m"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.75, 0.75, 0.75, 0.75)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vf7g"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y7wfm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="Theme_q7530"]
+HBoxContainer/constants/separation = 4
+VScrollBar/colors/red = Color(0.7294118, 0, 0, 1)
+VScrollBar/icons/decrement = SubResource("ImageTexture_q7530")
+VScrollBar/icons/decrement_highlight = SubResource("ImageTexture_q7530")
+VScrollBar/icons/decrement_pressed = SubResource("ImageTexture_q7530")
+VScrollBar/icons/increment = SubResource("ImageTexture_q7530")
+VScrollBar/icons/increment_highlight = SubResource("ImageTexture_q7530")
+VScrollBar/icons/increment_pressed = SubResource("ImageTexture_q7530")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_0v7bq")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_l1do4")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_b741m")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_8vf7g")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_y7wfm")
+
+[sub_resource type="Theme" id="Theme_0v7bq"]
+
+[node name="Control" type="Control" unique_id=763970786]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+script = ExtResource("1_0v7bq")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1412742046]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -238.0
+offset_right = 238.0
+grow_vertical = 0
+theme = SubResource("Theme_q7530")
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=1463821874]
+layout_mode = 2
+texture = ExtResource("1_q7530")
+expand_mode = 1
+
+[node name="ThrowingGauge" type="VScrollBar" parent="." unique_id=674540650]
+layout_mode = 0
+offset_left = 1801.0
+offset_top = 890.0
+offset_right = 1863.0
+offset_bottom = 1443.0
+rotation = -3.1415927
+theme = SubResource("Theme_0v7bq")
+max_value = 1.0
